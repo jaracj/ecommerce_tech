@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { getProducts, getProductsByCategory } from "../mock/asyncMock";
+import { getProducts, getProductsByCategory } from "../firebase/products";
 import ItemList from "./ItemList";
 import "./ItemList.css";
 
