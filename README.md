@@ -9,6 +9,8 @@ Este proyecto es la estructura base de un sitio web de e-commerce desarrollado c
 - JavaScript
 - React Icons
 - Git y GitHub
+- Firebase
+- React Router
 
 ## Instrucciones para instalar y ejecutar el proyecto
 1. Clonar el repositorio:
@@ -27,8 +29,9 @@ Este proyecto es la estructura base de un sitio web de e-commerce desarrollado c
    ```bash
    npm install
    ```
+4. Crear archivo .env con las variables del .env.example 
 
-4. Ejecutar servidor
+5. Ejecutar servidor
    ```bash
    npm run dev
    ```
@@ -102,3 +105,23 @@ En esta entrega se le dio dinmica al carrito de compras usando Context API, para
   - Si hay productos, muestra una lista con la foto, nombre, cantidad, precio unitario y el subtotal de cada uno.
   - Muestra el precio total de toda la compra.
   - Tiene botones para eliminar productos individuales o vaciar el carrito por completo, y un botón de "Finalizar compra".
+
+## Módulo 7: Integración con Firebase
+
+En esta entrega se reemplazaron los datos simulados por Cloud Firestore, se incorporó autenticación de usuarios con Firebase Authentication y se registran las órdenes de compra en Firestore.
+
+### Se agregó:
+
+- **Configuración de Firebase** (`src/firebase/config.js`): inicializa Firebase con variables de entorno y exporta `db` y `auth`.
+- **Catálogo en Firestore** (`src/firebase/products.js`): `ItemListContainer` obtiene todos los productos o filtra por categoría con `query` y `where`. `ItemDetailContainer` obtiene un producto por ID con `doc` y `getDoc`. Se eliminó el mock local.
+- **AuthContext**: expone el usuario actual, `register`, `login`, `logout` y un estado `loading`. Usa `onAuthStateChanged` para mantener la sesión al recargar la página.
+- **Vistas de autenticación**: `/login` y `/register`, con mensajes de error claros. El Navbar muestra el email del usuario y un botón para cerrar sesión.
+- **Checkout protegido** (`/checkout`): redirige a `/login` si no hay usuario autenticado y al catálogo si el carrito está vacío. Incluye formulario de entrega con validaciones.
+- **Órdenes** (`src/firebase/orders.js`): se guardan en la colección `orders` con `addDoc` y `serverTimestamp()`. Se muestra el ID de la orden y el carrito se vacía solo si la orden se creó correctamente.
+- **Reglas de seguridad** (`firestore.rules`): solo usuarios autenticados pueden crear órdenes.
+- **Estados de carga y errores** en catálogo, detalle, registro, inicio de sesión y generación de órdenes.
+
+### Colecciones de Firestore
+
+- **products**: catálogo de la tienda.
+- **orders**: órdenes de compra generadas desde el checkout.
