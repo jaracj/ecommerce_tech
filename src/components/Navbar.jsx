@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import CartWidget from "./CartWidget";
 import "./Navbar.css";
+import AuthMenu from "./AuthMenu";
 
 function Navbar() {
   const getClassName = ({ isActive }) => (isActive ? "active-link" : "");
@@ -20,7 +21,8 @@ function Navbar() {
         <li><NavLink to="/category/placas-de-video" className={getClassName}>Placas de Video</NavLink></li>
       </ul>
 
-      <div className="navbar-cart">
+      <div className="navbar-cart" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+        <AuthMenu />
         <CartWidget />
       </div>
     </nav>
