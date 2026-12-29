@@ -23,7 +23,7 @@ function AuthMenu() {
 
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-      <span style={{ fontSize: "0.9rem" }}>{user.email}</span>
+      <span style={{ fontSize: "0.9rem", overflowWrap: "anywhere" }}>{user.email}</span>
       <button
         onClick={logout}
         style={{ padding: "6px 12px", backgroundColor: "#e74c3c", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}

@@ -8,7 +8,7 @@ function NotFound() {
       <p style={{ color: "#666", marginBottom: "30px" }}>La ruta que buscas no existe en Tienda Tech.</p>
       <Link 
         to="/" 
-        style={{ color: "#61dafb", fontSize: "1.2rem", textDecoration: "underline", fontWeight: "bold" }}
+        style={{ color: "#0b6e99", fontSize: "1.2rem", textDecoration: "underline", fontWeight: "bold" }}
       >
         Volver al inicio
       </Link>

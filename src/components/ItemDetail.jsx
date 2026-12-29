@@ -4,7 +4,9 @@ import ItemCount from "./ItemCount";
 import "./ItemDetail.css";
 
 function ItemDetail({ product }) {
-  const { addItem, isInCart } = useCart();
+  const { addItem, isInCart, cart } = useCart();
+  const inCart = cart.find((p) => p.id === product.id)?.quantity ?? 0;
+  const available = product.stock - inCart;
   const navigate = useNavigate();
 
   const onAdd = (quantity) => {
@@ -24,7 +26,11 @@ function ItemDetail({ product }) {
           <span className="item-detail-price">${product.price.toLocaleString('es-AR')}</span>
           <span className="item-detail-stock">Stock disponible: {product.stock} unidades</span>
         </div>
-        <ItemCount stock={product.stock} initial={1} onAdd={onAdd} />
+        {available > 0 ? (
+          <ItemCount key={available} stock={available} initial={1} onAdd={onAdd} />
+        ) : (
+          <p>No hay más unidades disponibles.</p>
+        )}
         {isInCart(product.id) && (
           <button 
             onClick={() => navigate('/cart')}

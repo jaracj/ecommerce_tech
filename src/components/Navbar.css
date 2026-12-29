@@ -47,6 +47,12 @@
   padding: 20px;
 }
 
+@media (max-width: 768px) {
+  .navbar { flex-wrap: wrap; gap: 12px; padding: 1rem; }
+  .navbar-categories { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .navbar-cart { flex-wrap: wrap; justify-content: flex-end; }
+}
+
 .active-link {
   color: #61dafb !important;
   font-weight: bold;

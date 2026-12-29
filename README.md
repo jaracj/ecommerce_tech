@@ -125,3 +125,7 @@ En esta entrega se reemplazaron los datos simulados por Cloud Firestore, se inco
 
 - **products**: catálogo de la tienda.
 - **orders**: órdenes de compra generadas desde el checkout.
+
+## Entrega Final
+
+En esta entrega se sube a Vercel el proyecto final, integracion de todos los modulos trabajados durante el curso.

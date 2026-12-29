@@ -1,16 +1,15 @@
-import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Login from "./Login";
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
-  const location = useLocation();
 
   if (loading) {
     return <p style={{ textAlign: "center", marginTop: "50px" }}>Verificando sesión...</p>;
   }
 
   if (!user) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+    return <Login />;
   }
 
   return children;

@@ -10,7 +10,7 @@ function Cart() {
       <div style={{ textAlign: "center", marginTop: "100px", padding: "20px" }}>
         <h2>Tu carrito está vacío</h2>
         <p style={{ color: "#666", marginBottom: "30px" }}>¡Agregá productos para empezar a comprar!</p>
-        <Link to="/" style={{ color: "#61dafb", fontSize: "1.2rem", textDecoration: "underline", fontWeight: "bold" }}>
+        <Link to="/" style={{ color: "#0b6e99", fontSize: "1.2rem", textDecoration: "underline", fontWeight: "bold" }}>
           Volver al catálogo
         </Link>
       </div>
@@ -23,7 +23,7 @@ function Cart() {
       
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         {cart.map((item) => (
-          <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "15px", backgroundColor: "white", borderRadius: "8px", boxShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>
+          <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "15px", backgroundColor: "white", borderRadius: "8px", boxShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
               <img src={item.img} alt={item.name} style={{ width: "80px", height: "80px", objectFit: "cover", borderRadius: "4px" }} />
               <div>

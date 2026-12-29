@@ -16,8 +16,7 @@ function ItemDetailContainer() {
         setProduct(foundProduct);
         setError(null);
       })
-      .catch((error) => {
-        console.error("Error:", error);
+      .catch(() => {
         setError("No se pudo cargar el detalle del producto. Por favor, intente nuevamente más tarde.");
       })
       .finally(() => {

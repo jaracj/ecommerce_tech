@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getAuthErrorMessage } from "../utils/authErrorMessage";
 
 function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const from = useLocation().state?.from;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +26,7 @@ function Register() {
     setSubmitting(true);
     try {
       await register(email, password);
-      navigate("/", { replace: true });
+      navigate(from || "/", { replace: true });
     } catch (err) {
       setError(getAuthErrorMessage(err));
     } finally {
@@ -74,7 +75,7 @@ function Register() {
         </button>
       </form>
       <p style={{ marginTop: "15px", textAlign: "center" }}>
-        ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+        ¿Ya tenés cuenta? <Link to="/login" state={{ from }}>Iniciá sesión</Link>
       </p>
     </div>
   );

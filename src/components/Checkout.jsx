@@ -56,6 +56,11 @@ function Checkout() {
       return;
     }
 
+    if (!navigator.onLine) {
+      setSubmitError("No hay conexión. Verificá tu internet e intentá nuevamente.");
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -73,8 +78,7 @@ function Checkout() {
       });
       setOrderId(id);
       clear();
-    } catch (error) {
-      console.error("Error al generar la orden:", error);
+    } catch {
       setSubmitError("No se pudo generar la orden. Intentá nuevamente.");
     } finally {
       setSubmitting(false);
@@ -87,7 +91,7 @@ function Checkout() {
         <h2>¡Compra registrada!</h2>
         <p style={{ color: "#666", margin: "15px 0" }}>Tu orden fue registrada correctamente.</p>
         <p style={{ fontWeight: "bold" }}>ID de la orden: {orderId}</p>
-        <Link to="/" style={{ display: "inline-block", marginTop: "30px", color: "#61dafb", fontSize: "1.2rem", textDecoration: "underline", fontWeight: "bold" }}>
+        <Link to="/" style={{ display: "inline-block", marginTop: "30px", color: "#0b6e99", fontSize: "1.2rem", textDecoration: "underline", fontWeight: "bold" }}>
           Volver al catálogo
         </Link>
       </div>

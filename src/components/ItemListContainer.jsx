@@ -12,22 +12,27 @@ function ItemListContainer() {
 
   useEffect(() => {
     setLoading(true);
+    let cancelled = false;
     const fetchProducts = async () => {
       try {
         const productsData = categoryId 
           ? await getProductsByCategory(categoryId) 
           : await getProducts();
+        if (cancelled) return;
         setItems(productsData);
         setError(null);
-      } catch (error) {
-        console.error("Error al obtener productos:", error);
+      } catch {
+        if (cancelled) return;
         setError("No se pudieron cargar los productos. Intente nuevamente más tarde.");
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchProducts();
+    return () => {
+      cancelled = true;
+    };
   }, [categoryId]);
 
   const title = categoryId 
